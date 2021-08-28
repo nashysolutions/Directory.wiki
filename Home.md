@@ -1,5 +1,7 @@
 # Welcome to the Directory wiki!
 
+### Intro 
+
 Let's assume you have a data type called 'Project'.
 
 ```swift
@@ -19,11 +21,21 @@ struct Project {
 // func append(_ candidates: [Project])
 // func move(from source: IndexSet, to destination: Int)
 // func delete(index: Int) throws
+```
 
-// Each of the above functions writes data synchronously to disk. The following reads data from disk in a thread conscious manner.
+Each of the above functions writes data synchronously to disk. 
 
+The following reads data from disk in a thread conscious manner.
+
+```swift
 // func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
 ```
+
+However, there is one caveat to be aware of here. Under the hood, we are using a shared singleton instance of [FileManager](https://developer.apple.com/documentation/foundation/filemanager), which means there is a risk (albeit small risk) of race conditions and data corruption. 
+
+A future release will provide a means of passing in an instance of the `FileManager`, which will mitigate this issue.
+
+### Setup
 
 In order to achieve this, `Project` needs to conform to a few protocols. 
 
