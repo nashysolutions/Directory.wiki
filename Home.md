@@ -8,7 +8,14 @@ struct Project {
 }
 ```
 
-`Project` will need conform to a few protocols. Firstly, `Container`.
+`Project` will need conform to a few protocols. 
+
+* [Container](#Container)
+* [Codable](#Codable)
+* `Identifiable`
+* `Equatable`
+
+### Container
 
 ```swift
 import Files
@@ -24,7 +31,9 @@ struct Project: Container {
 }
 ```
 
-Next, `Codable`. Make sure to ignore the `parent` property, in your implementation.
+### Codable
+
+Make sure to ignore the `parent` property, in your implementation.
 
 ```swift
 extension Project: Codable {
@@ -48,7 +57,9 @@ extension Project: Codable {
 }
 ```
 
-Next, you will need to provide a parent directory.
+### Disk Location
+
+You will need to provide a parent directory, such as `Projects`, for all instances of `Project`.
 
 ```swift
 import Files
@@ -93,9 +104,9 @@ extension Project {
 }
 ```
 
-`Project` will also need to conform to `Identifiable` and `Equatable`.
+### Convenience initialisers
 
-Once you're done, it is recommended that you implement the following convenience initialiser.
+It is recommended that you implement the following, to ensure the parent folder on `Directory` matches the parent folder on `Project`.
 
 ```
 extension Directory where Item == Project {
@@ -108,7 +119,7 @@ extension Directory where Item == Project {
 }
 ```
 
-You may also want to implement [PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider) for your scene, so you may want to consider that here. 
+You may also want to implement [PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider) for your scene, so you may want to consider that here.
 
 ```swift
 extension Directory where Item == Project {
