@@ -1,12 +1,9 @@
-`Directory` also offers the storage of encoded image data.
+The following API is available on instances of `PhotosDirectory<Project>`.
 
 ```swift
-@StateObject var photoStore: PhotosDirectory<Project>
-
-// API on photoStore
-// func readFirst() -> UIImage?
-// func insert(_ data: Data) throws // WriteError
-// func insert(_ datas: [Data]) throws // WriteError
+func readFirst() -> UIImage?
+func insert(_ data: Data) throws // WriteError
+func insert(_ datas: [Data]) throws // WriteError
 ```
 
 This requires an additional extension.
