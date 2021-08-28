@@ -1,24 +1,4 @@
-# Welcome to the Directory wiki!
-
-### Intro 
-
-Let's assume you have a data type called 'Project'.
-
-```swift
-struct Project {
-    let name: String
-}
-```
-
-The following API is available on instances of `PhotosDirectory<Project>`.
-
-```swift
-func readFirst() -> UIImage?
-func insert(_ data: Data) throws // WriteError
-func insert(_ datas: [Data]) throws // WriteError
-```
-
-This requires an additional extension.
+`Directory` offers a means of saving encoded image data to disk. This requires an additional extension.
 
 ```swift
 extension Project: PhotoStore {
