@@ -94,7 +94,11 @@ extension Project {
         return try FolderStorage.loadProjectsFolder()
     }
 }
+```
 
+It is recommended that you implement the following, to ensure the parent folder on `Directory` matches the parent folder on `Project`.
+
+```
 extension Project {
     
     init(id: UUID = .init(), name: String) throws {
@@ -102,13 +106,7 @@ extension Project {
         self.init(id: id, name: name, parent: folder)
     }
 }
-```
 
-### Convenience initialisers
-
-It is recommended that you implement the following, to ensure the parent folder on `Directory` matches the parent folder on `Project`.
-
-```
 extension Directory where Item == Project {
     
     // Errors throws: WriteError
