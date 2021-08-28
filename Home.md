@@ -98,7 +98,7 @@ extension Project {
 
 It is recommended that you implement the following, to ensure the parent folder on `Directory` matches the parent folder on `Project`.
 
-```
+```swift
 extension Project {
     
     init(id: UUID = .init(), name: String) throws {
@@ -125,7 +125,7 @@ extension Directory where Item == Project {
     // Passing `true`, instances of your store will now be `in memory only`, meaning no write activity will take place.
 
     convenience init(isPreview: Bool = false) throws {
-        let folder = try FolderStorage.loadProjectsFolder()
+        let folder = try Project.loadProjectsFolder()
         try self.init(parent: folder, fileName: "filename.json", isPreview: isPreview)
     }
 }
