@@ -1,3 +1,5 @@
+The following API is available on instances of `Directory<Project>`
+
 ### Write
 
 Each of the following functions write data synchronously to disk. 
