@@ -59,7 +59,7 @@ extension Project: Codable {
 
 ### Disk Location
 
-You will need to provide a parent directory, such as `Projects`, for all instances of `Project`.
+You will need to provide a parent directory.
 
 ```swift
 import Files
