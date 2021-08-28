@@ -143,4 +143,4 @@ The directory structure becomes.
 // The foldername is provided by your implementation of the `Container` protocol.
 ```
 
-Each folder acts as a root directory for other items you may want to store against instances of `Project`, such as photos (see [photos](#Photos) below).
+Each folder acts as a root directory for other items you may want to store against instances of `Project`, such as photos (see [photos](https://github.com/nashysolutions/Directory/wiki/Photos) page).
