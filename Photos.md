@@ -9,4 +9,4 @@ extension Project: PhotoStore {
 }
 ```
 
-See [Useful API](www).
+See [Useful API](https://github.com/nashysolutions/Directory/wiki/Useful-API#photos).
