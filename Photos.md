@@ -1,3 +1,11 @@
+Let's assume you have a data type called 'Project'.
+
+```swift
+struct Project {
+    let name: String
+}
+```
+
 `Directory` offers a means of saving encoded image data to disk. This requires an additional extension.
 
 ```swift
