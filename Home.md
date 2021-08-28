@@ -17,11 +17,12 @@ struct Project {
 // var isEmpty: Bool
 // func insert(_ candidates: [Project])
 // func append(_ candidates: [Project])
-// func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
 // func move(from source: IndexSet, to destination: Int)
 // func delete(index: Int) throws
 
-// Each of the above functions writes data synchronously to disk.
+// Each of the above functions writes data synchronously to disk. The following reads data from disk in a thread conscious manner.
+
+// func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
 ```
 
 In order to achieve this, `Project` needs to conform to a few protocols. 
