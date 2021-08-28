@@ -16,7 +16,7 @@ struct Project {
 @StateObject var store: Directory<Project>
 ```
 
-See [Useful API](www) for more details.
+See [Useful API](https://github.com/nashysolutions/Directory/wiki/Useful-API) for more details.
 
 ### Setup
 
