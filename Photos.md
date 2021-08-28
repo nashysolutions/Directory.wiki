@@ -1,3 +1,15 @@
+# Welcome to the Directory wiki!
+
+### Intro 
+
+Let's assume you have a data type called 'Project'.
+
+```swift
+struct Project {
+    let name: String
+}
+```
+
 The following API is available on instances of `PhotosDirectory<Project>`.
 
 ```swift
