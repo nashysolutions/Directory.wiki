@@ -35,3 +35,19 @@ Under the hood, we are using a shared singleton instance of [FileManager](https:
 This issue is eliminated if you choose the option `.sync`.
 
 A future release will provide a means of passing in an instance of the `FileManager`, which will mitigate this issue.
+
+Let's assume you have a data type called 'Project'.
+
+```swift
+struct Project {
+    let name: String
+}
+```
+
+The following API is available on instances of `PhotosDirectory<Project>`.
+
+```swift
+func readFirst() -> UIImage?
+func insert(_ data: Data) throws // WriteError
+func insert(_ datas: [Data]) throws // WriteError
+```
