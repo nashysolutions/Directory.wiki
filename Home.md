@@ -8,7 +8,23 @@ struct Project {
 }
 ```
 
-`Project` will need conform to a few protocols. 
+`Directory` offers persistence for instances of `Project`.
+
+```swift
+@StateObject var store: Directory<Project>
+
+// API on store
+// var isEmpty: Bool
+// func insert(_ candidates: [Project])
+// func append(_ candidates: [Project])
+// func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
+// func move(from source: IndexSet, to destination: Int)
+// func delete(index: Int) throws
+
+// Each of the above functions writes data synchronously to disk.
+```
+
+In order to achieve this, `Project` needs to conform to a few protocols. 
 
 * [Container](#Container)
 * [Codable](#Codable)
