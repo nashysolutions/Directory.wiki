@@ -1,3 +1,11 @@
+Let's assume you have a data type called 'Project'.
+
+```swift
+struct Project {
+    let name: String
+}
+```
+
 The following API is available on instances of `Directory<Project>`
 
 ### Write
