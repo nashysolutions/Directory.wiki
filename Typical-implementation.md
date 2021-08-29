@@ -8,17 +8,7 @@ struct Project {
 }
 ```
 
-`Directory` offers persistence for instances of `Project`.
-
-```swift
-@StateObject var store: Directory<Project>
-```
-
-See [Useful API](https://github.com/nashysolutions/Directory/wiki/Useful-API) for more details.
-
-### Setup
-
-In order to achieve this, `Project` needs to conform to a few protocols. 
+If we wanted to persist instances of `Project`, we would need it to conform to a few protocols. 
 
 * [Container](#Container)
 * [Codable](#Codable)
