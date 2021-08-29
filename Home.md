@@ -15,3 +15,7 @@ See [Releases](https://github.com/nashysolutions/Directory/releases) for the lat
 This package has one downstream dependency, which will be automatically included in your project during the installation (via SPM).
 
 * [Files](https://github.com/JohnSundell/Files)
+
+### Setup
+
+To get up and running with `Directory`, see typical implementation.
