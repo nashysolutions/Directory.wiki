@@ -28,13 +28,7 @@ Each of the following functions read data from disk, in a thread conscious manne
 func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
 ```
 
-However, there is one caveat to be aware of here. 
-
-Under the hood, we are using a shared singleton instance of [FileManager](https://developer.apple.com/documentation/foundation/filemanager), which means there is a risk (albeit small risk) of race conditions and data corruption. 
-
-This issue is eliminated if you choose the option `.sync`.
-
-A future release will provide a means of passing in an instance of the `FileManager`, which will mitigate this issue.
+However, there is one caveat to be aware of [here](https://github.com/nashysolutions/Directory/issues/6). 
 
 ### Photos
 
