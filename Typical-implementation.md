@@ -12,8 +12,8 @@ If we wanted to persist instances of `Project`, we would need it to conform to a
 
 * [Container](#Container)
 * [Codable](#Codable)
-* `Identifiable`
-* `Equatable`
+* [Identifiable](https://developer.apple.com/documentation/swift/identifiable)
+* [Equatable](https://developer.apple.com/documentation/swift/equatable/)
 
 ### Container
 
