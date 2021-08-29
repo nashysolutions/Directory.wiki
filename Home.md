@@ -18,4 +18,4 @@ This package has one downstream dependency, which will be automatically included
 
 ### Setup
 
-To get up and running with `Directory`, see typical implementation.
+To get up and running with `Directory`, see wiki page [typical implementation](https://github.com/nashysolutions/Directory/wiki/Typical-implementation).
