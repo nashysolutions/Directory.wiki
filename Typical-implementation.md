@@ -122,7 +122,7 @@ You may also want to implement [PreviewProvider](https://developer.apple.com/doc
 ```swift
 extension Directory where Item == Project {
     
-    // Passing `true`, instances of your store will now be `in memory only`, meaning no write activity will take place.
+    // Passing `true` results in `in memory only`, meaning no write activity will take place.
 
     convenience init(isPreview: Bool = false) throws {
         let folder = try Project.loadProjectsFolder()
