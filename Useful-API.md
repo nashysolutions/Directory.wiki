@@ -28,8 +28,6 @@ Each of the following functions read data from disk, in a thread conscious manne
 func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
 ```
 
-However, there is one caveat to be aware of [here](https://github.com/nashysolutions/Directory/issues/6). 
-
 ### Photos
 
 The following API is available on instances of `PhotosDirectory<Project>`.
