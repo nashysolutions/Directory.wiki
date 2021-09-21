@@ -1,4 +1,4 @@
-## Intro 
+## Protocol conformance 
 
 Let's assume you have a data type called 'Project'.
 
