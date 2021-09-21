@@ -40,7 +40,7 @@ func insert(_ datas: [Data]) throws // WriteError
 
 You may also find situations where the user captures several images in a scene, then wishes to discard those images and leave the scene. It would be inappropriate, in a reactive environment, to call `delete` on each photo. 
 
-So instead, `Directory` offers a means of storing images in the [temp directory](https://developer.apple.com/documentation/foundation/filemanager/1642996-temporarydirectory).
+So instead, `Directory` offers a means of storing images in the [temp directory](https://developer.apple.com/documentation/foundation/filemanager/1642996-temporarydirectory). Given the nature of the temp directory, you may discard the array of `Temp` instances, without any concern of estranged files on disk.
 
 ```swift
 let temp = TempPhoto(id: UUID(), date: Date())
