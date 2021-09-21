@@ -1,4 +1,4 @@
-### Intro 
+## Intro 
 
 Let's assume you have a data type called 'Project'.
 
@@ -55,9 +55,11 @@ extension Project: Codable {
 }
 ```
 
-### Disk Location
+## Disk Location
 
-You will need to provide a parent directory.
+Now that the `project` type conforms to all the necessary protocols, you may want to add the following convenience to your project to make the call site clean and tidy.
+
+First, establish where your parent directory will be for your projects.
 
 ```swift
 import Files
@@ -94,7 +96,7 @@ extension Project {
 }
 ```
 
-It is recommended that you implement the following, to ensure the parent folder on `Directory` matches the parent folder on `Project`.
+Ensure the parent directory is set in both of the following locations.
 
 ```swift
 extension Project {
