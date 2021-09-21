@@ -12,6 +12,8 @@ For more information, please see the [Swift Package Manager documentation](https
 
 See [Releases](https://github.com/nashysolutions/Directory/releases) for the latest release.
 
+### Dependencies
+
 This package has two downstream dependencies, which will be automatically included in your project during the installation (via SPM).
 
 * [Files](https://github.com/JohnSundell/Files)
