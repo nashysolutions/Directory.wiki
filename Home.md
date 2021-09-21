@@ -12,7 +12,7 @@ See [Releases](https://github.com/nashysolutions/Directory/releases) for the lat
 
 ### Dependencies
 
-This package has two downstream dependencies, which will be automatically fetched during installation.
+This package has two downstream dependencies (fetched automatically during installation).
 
 * [Files](https://github.com/JohnSundell/Files)
 * [Stash](https://github.com/nashysolutions/Stash)
