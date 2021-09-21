@@ -19,4 +19,4 @@ This package has two downstream dependencies (fetched automatically during insta
 
 ### Setup
 
-To get up and running with `Directory`, see wiki page [typical implementation](https://github.com/nashysolutions/Directory/wiki/Typical-implementation).
+To get up and running with `Directory`, see [typical implementation](https://github.com/nashysolutions/Directory/wiki/Typical-implementation).
