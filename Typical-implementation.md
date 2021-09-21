@@ -135,6 +135,8 @@ extension Directory where Item == Project {
 }
 ```
 
+## All Done!
+
 The directory structure becomes.
 
 ```swift
