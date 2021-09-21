@@ -35,7 +35,7 @@ struct Project: Container {
 
 ### Codable
 
-Make sure to ignore the `parent` property, in your implementation.
+Demands instructions for serialising your type. Make sure to ignore the `parent` property, in your implementation.
 
 ```swift
 extension Project: Codable {
