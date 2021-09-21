@@ -2,7 +2,7 @@
 
 ### Installation
 
-Add `Directory` as a dependency to your [SPM](https://github.com/apple/swift-package-manager/tree/master/Documentation) `Package` file.
+Add `Directory` as a dependency to your [SPM](https://github.com/apple/swift-package-manager/tree/master/Documentation) Package file.
 
 ```swift
 .package(url: "https://github.com/nashysolutions/Directory", from: "3.0.0")
