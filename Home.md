@@ -7,7 +7,7 @@ Add `Directory` as a dependency to your `Package.swift` file.
 For more information, please see the [Swift Package Manager documentation](https://github.com/apple/swift-package-manager/tree/master/Documentation).
 
 ```swift
-.package(url: "https://github.com/nashysolutions/Directory", from: "2.0.0")
+.package(url: "https://github.com/nashysolutions/Directory", from: "3.0.0")
 ```
 
 See [Releases](https://github.com/nashysolutions/Directory/releases) for the latest release.
