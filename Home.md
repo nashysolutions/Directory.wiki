@@ -12,9 +12,10 @@ For more information, please see the [Swift Package Manager documentation](https
 
 See [Releases](https://github.com/nashysolutions/Directory/releases) for the latest release.
 
-This package has one downstream dependency, which will be automatically included in your project during the installation (via SPM).
+This package has two downstream dependency, which will be automatically included in your project during the installation (via SPM).
 
 * [Files](https://github.com/JohnSundell/Files)
+* [Stash](https://github.com/nashysolutions/Stash)
 
 ### Setup
 
