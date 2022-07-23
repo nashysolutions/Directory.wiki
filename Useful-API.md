@@ -1,58 +1,46 @@
 Let's assume you have a data type called 'Project'.
 
 ```swift
-struct Project {
+struct Project: Container, Codable, Equatable {
+
     let name: String
+
+    // ...
 }
 ```
 
 The following API is available on instances of `Directory<Project>`
 
-### Write
-
-Each of the following functions writes encoded data synchronously to disk. 
-
 ```swift
+
+@StateObject var store: Directory<Project>
+
 var isEmpty: Bool
 func insert(_ candidates: [Project]) throws
 func append(_ candidates: [Project]) throws
 func move(from source: IndexSet, to destination: Int) throws
 func delete(index: Int) throws
-```
-
-### Read
-
-Each of the following functions read data from disk, in a thread conscious manner.
-
-```swift
 func fetch() async
-```
+func fetchAndWait()
 
-### Photos
+/// ===
 
-The following API is available on instances of `PhotosDirectory<Project>`.
+@StateObject var store: PhotosDirectory<Project>
 
-```swift
 func readFirst() -> UIImage?
-func insert(_ data: Data) throws // WriteError
-func insert(_ datas: [Data]) throws // WriteError
-```
+func insert(_ data: Data) throws
+func insert(_ datas: [Data]) throws
 
-You may also find situations where the user captures several images in a scene, then wishes to discard those images and leave the scene. It would be inappropriate, in a reactive environment, to call `delete` on each photo. 
-
-So instead, `Directory` offers a means of storing images in the [temp directory](https://developer.apple.com/documentation/foundation/filemanager/1642996-temporarydirectory). Given the nature of the temp directory, you may discard the array of `Temp` instances, without any concern of estranged files on disk.
-
-```swift
+// Adds photo to tmp dir.
+// You may want to keep instances of TempPhoto in a local in memory array for example.
 let temp = TempPhoto(id: UUID(), date: Date())
-try temp.write(data) // WriteError
+try temp.write(data)
 
-@StateObject var photoStore: PhotosDirectory<Project>
-
-// Additional API on photoStore
-func insert(temp: TempPhoto) throws // LocationError, WriteError
-func insert(temps: [TempPhoto]) throws // LocationError, WriteError
-func append(temp: TempPhoto) throws // LocationError, WriteError
-func append(temps: [TempPhoto]) throws // LocationError, WriteError
-
-// The above functions migrate the data from the temp dir, to a non-temp dir (root/Projects/Project_nameX/photos/UUID.string).
+// These functions migrate data from the temp dir, to a permanent directory.
+func insert(temp: TempPhoto) throws
+func insert(temps: [TempPhoto]) throws
+func append(temp: TempPhoto) throws
+func append(temps: [TempPhoto]) throws
 ```
+
+You may find situations where the user captures several images in a scene, then wishes to discard those images and leave the scene. It would be inappropriate, in a reactive environment, to call `delete` on each photo. So instead, `Directory` offers a means of storing images in the [temp directory]. Given the nature of the temp directory, you may discard the array of `Temp` instances, without any concern of estranged files on disk.
