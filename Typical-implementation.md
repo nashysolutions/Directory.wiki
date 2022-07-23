@@ -77,6 +77,13 @@ struct Person: Container, Codable, Equatable {
     }
 }
 
+extension Directory where Item == Person {
+    
+    convenience init(isPreview: Bool = false) throws {
+        try self.init(parent: personsFolder(), fileName: databaseFilename, isPreview: isPreview)
+    }
+}
+
 struct Project: Container, Codable, Equatable {
 
     let name: String
