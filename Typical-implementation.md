@@ -119,3 +119,10 @@ extension Directory where Item == Project {
     }
 }
 ```
+
+You will then be able to create a store like so
+
+```swift
+// The persons projects
+let projectsStore = Directory<Project>(container: person)
+```
