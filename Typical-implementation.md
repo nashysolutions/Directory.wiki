@@ -46,8 +46,7 @@ extension Directory where Item == Project {
 
     // Passing `true` results in `in memory only`, meaning no write activity will take place.
     convenience init(isPreview: Bool = false) throws {
-        let folder = try Project.loadProjectsFolder()
-        try self.init(parent: folder, fileName: "filename.json", isPreview: isPreview)
+        try self.init(parent: projectsFolder(), fileName: databaseFilename, isPreview: isPreview)
     }
 }
 ```
