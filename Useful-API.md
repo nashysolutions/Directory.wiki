@@ -43,4 +43,4 @@ func append(temp: TempPhoto) throws
 func append(temps: [TempPhoto]) throws
 ```
 
-You may find situations where the user captures several images in a scene, then wishes to discard those images and leave the scene. It would be inappropriate, in a reactive environment, to call `delete` on each photo. So instead, `Directory` offers a means of storing images in the [temp directory]. Given the nature of the temp directory, you may discard the array of `Temp` instances, without any concern of estranged files on disk.
+You may find situations where the user captures several images in a scene, then wishes to discard those images and leave the scene. It would be inappropriate, in a reactive environment, to call `delete` on each photo. So instead, `Directory` offers a means of storing images in the temp directory. Given the nature of the temp directory, you may discard the array of `Temp` instances, without any concern of estranged files on disk.
