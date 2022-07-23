@@ -93,6 +93,13 @@ extension Directory where Item == Person {
     }
 }
 
+private extension Person {
+    
+    func projectsFolder() throws -> Folder {
+        try folder.createSubfolderIfNeeded(withName: "Projects")
+    }
+}
+
 struct Project: Container, Codable, Equatable {
 
     let name: String
@@ -103,7 +110,7 @@ struct Project: Container, Codable, Equatable {
     }
 
     var parent: Folder {
-        person.folder.createSubfolderIfNeeded(withName: "Projects")
+        try! person.projectsFolder()
     }
 
     static func == (lhs: Project, rhs: Project) -> Bool {
@@ -114,7 +121,7 @@ struct Project: Container, Codable, Equatable {
 extension Directory where Item == Project {
 
     convenience init(container person: Person, isPreview: Bool = false) {
-        let parent = try! person.folder.createSubfolderIfNeeded(withName: "Projects")
+        let parent = try! person.projectsFolder()
         try! self.init(isPreview: isPreview, parent: parent)
     }
 }
