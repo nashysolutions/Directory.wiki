@@ -3,7 +3,7 @@ Let's assume you have a data type called 'Project'. Your type will need to confo
 ```swift
 import Files
 
-private fund projectsFolder() -> Folder {
+private func projectsFolder() -> Folder {
     let folder = try! loadRootFolder() // whatever you like
     return try! folder.createSubfolderIfNeeded(withName: "Projects")
 }
