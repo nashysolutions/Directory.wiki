@@ -9,7 +9,7 @@ struct Project: Container, Codable, Equatable {
 }
 ```
 
-The following API is available on instances of `Directory<Project>`
+By conforming to the above protocols, the following API becomes available.
 
 ```swift
 
