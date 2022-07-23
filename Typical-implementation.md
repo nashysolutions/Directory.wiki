@@ -29,6 +29,8 @@ struct Project: Container, Codable, Equatable {
         "Project_" + name.alphanumericsOnly
     }
 
+    // If you want to establish a parent / child relationship with other objects then
+    // you may not want to use a computed property.
     var parent: Folder {
         projectsFolder()
     }
