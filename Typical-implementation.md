@@ -59,6 +59,8 @@ The directory structure becomes.
 
 ### Parent / Child Relationships
 
+Here are two values that represent a parent child relationship between a Person > Project (a person has many projects).
+
 ```swift
 private func personsFolder() -> Folder {
     let folder = try! loadRootFolder() // whatever you like
