@@ -19,7 +19,7 @@ private func projectsFolder() -> Folder {
     return try! folder.createSubfolderIfNeeded(withName: "Projects")
 }
 
-private let databaseFilename = "filename.json"
+private let databaseFilename = "projects.json"
 
 struct Project: Container, Codable, Equatable {
 
@@ -58,6 +58,13 @@ The directory structure becomes.
 ```
 
 ### Parent / Child Relationships
+
+private func personsFolder() -> Folder {
+    let folder = try! loadRootFolder() // whatever you like
+    return try! folder.createSubfolderIfNeeded(withName: "Persons")
+}
+
+private let databaseFilename = "persons.json"
 
 ```swift
 struct Person: Container, Codable, Equatable {
