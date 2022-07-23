@@ -59,6 +59,7 @@ The directory structure becomes.
 
 ### Parent / Child Relationships
 
+```swift
 private func personsFolder() -> Folder {
     let folder = try! loadRootFolder() // whatever you like
     return try! folder.createSubfolderIfNeeded(withName: "Persons")
@@ -66,7 +67,6 @@ private func personsFolder() -> Folder {
 
 private let databaseFilename = "persons.json"
 
-```swift
 struct Person: Container, Codable, Equatable {
 
     let name: String
