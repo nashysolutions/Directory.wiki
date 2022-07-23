@@ -15,7 +15,7 @@ See [Releases](https://github.com/nashysolutions/Directory/releases) for the lat
 This package has two downstream dependencies (fetched automatically during installation).
 
 * [Files](https://github.com/JohnSundell/Files)
-* [Stash](https://github.com/nashysolutions/Stash)
+* [Cache](https://github.com/nashysolutions/Cache)
 
 ### Setup
 
