@@ -1,118 +1,29 @@
-Let's assume you have a data type called 'Project'.
-
-```swift
-struct Project {
-    let name: String
-}
-```
-
-The above project type will need to conform to four protocols. We then need to specify a location on disk for encoded projects.
-
-* [Protocols](#Protocols)
-* [Disk Location](#Disk-Location)
-
-## Protocols
-
-If we wanted to persist instances of `Project`, we would need it to conform to a few protocols. 
-
-* [Container](#Container)
-* [Codable](#Codable)
-* [Identifiable](https://developer.apple.com/documentation/swift/identifiable)
-* [Equatable](https://developer.apple.com/documentation/swift/equatable/)
-
-### Container
-
-Demands a location on disk for your type.
+Let's assume you have a data type called 'Project'. Your type will need to conform to a few protocols. You will also need to specify the database filename by extending `Directory`.
 
 ```swift
 import Files
 
-struct Project: Container {
+private fund projectsFolder() -> Folder {
+    let folder = try! loadRootFolder() // whatever you like
+    return try! folder.createSubfolderIfNeeded(withName: "Projects")
+}
+
+private let databaseFilename = "filename.json"
+
+struct Project: Container, Codable, Equatable {
 
     let name: String
-    let parent: Folder
 
     var folderName: String {
         "Project_" + name.alphanumericsOnly
     }
-}
-```
 
-### Codable
-
-Demands instructions for serialising your type. Make sure to ignore the `parent` property, in your implementation.
-
-```swift
-extension Project: Codable {
-    
-    private enum CodingKeys: String, CodingKey {
-        case id, name
-    }
-    
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        let id = try container.decode(UUID.self, forKey: .id)
-        let name = try container.decode(String.self, forKey: .name)
-        try self.init(id: id, name: name)
-    }
-    
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(id, forKey: .id)
-        try container.encode(name, forKey: .name)
-    }
-}
-```
-
-## Disk Location
-
-Now that the `project` type conforms to all the necessary protocols, you may want to add the following convenience to your project to make the call site clean and tidy.
-
-First, establish where your parent directory will be for your projects.
-
-```swift
-import Files
-
-private struct FolderStorage {
-    
-    // Errors throws: WriteError
-    static func loadProjectsFolder() throws -> Folder {
-        let folder = try loadRootFolder()
-        return try folder.createSubfolderIfNeeded(withName: "Projects")
+    var parent: Folder {
+        projectsFolder()
     }
 
-    private static func loadRootFolder() throws -> Folder {
-        let folder = try applicationSupportDirectory()
-        return try folder.createSubfolderIfNeeded(withName: "Data")
-    }
-    
-    private static func applicationSupportDirectory() throws -> Folder {
-        let url = try FileManager.default.url(
-            for: .applicationSupportDirectory,
-            in: .userDomainMask,
-            appropriateFor: nil,
-            create: true
-        )
-        return try Folder(path: url.path)
-    }
-}
-
-extension Project {
-
-    static func loadProjectsFolder() throws -> Folder {
-        return try FolderStorage.loadProjectsFolder()
-    }
-}
-```
-
-Ensure the parent directory is set in both of the following locations.
-
-```swift
-extension Project {
-    
-    init(id: UUID = .init(), name: String) throws {
-        let folder = try Project.loadProjectsFolder()
-        self.init(id: id, name: name, parent: folder)
+    static func == (lhs: Project, rhs: Project) -> Bool {
+        lhs.name == rhs.name
     }
 }
 
@@ -120,19 +31,10 @@ extension Directory where Item == Project {
     
     // Errors throws: WriteError
     convenience init() throws {
-        let folder = try Project.loadProjectsFolder()
-        try self.init(parent: folder, fileName: "filename.json")
+        try self.init(parent: projectsFolder(), fileName: databaseFilename)
     }
-}
-```
 
-You may also want to implement [PreviewProvider](https://developer.apple.com/documentation/swiftui/previewprovider) for your scene, so you may want to consider that here.
-
-```swift
-extension Directory where Item == Project {
-    
     // Passing `true` results in `in memory only`, meaning no write activity will take place.
-
     convenience init(isPreview: Bool = false) throws {
         let folder = try Project.loadProjectsFolder()
         try self.init(parent: folder, fileName: "filename.json", isPreview: isPreview)
