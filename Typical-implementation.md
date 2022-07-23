@@ -108,4 +108,12 @@ struct Project: Container, Codable, Equatable {
         lhs.name == rhs.name
     }
 }
+
+extension Directory where Item == Project {
+
+    convenience init(container person: Person, isPreview: Bool = false) {
+        let parent = try! person.folder.createSubfolderIfNeeded(withName: "Projects")
+        try! self.init(isPreview: isPreview, parent: parent)
+    }
+}
 ```
