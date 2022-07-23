@@ -29,8 +29,6 @@ struct Project: Container, Codable, Equatable {
         "Project_" + name.alphanumericsOnly
     }
 
-    // If you want to establish a parent / child relationship with other objects then
-    // you may not want to use a computed property.
     var parent: Folder {
         projectsFolder()
     }
@@ -49,8 +47,6 @@ extension Directory where Item == Project {
 }
 ```
 
-## All Done!
-
 The directory structure becomes.
 
 ```swift
@@ -62,3 +58,44 @@ The directory structure becomes.
 ```
 
 Each folder acts as a root directory for other items you may want to store against instances of `Project`, such as photos (see [photos](https://github.com/nashysolutions/Directory/wiki/Photos) page).
+
+### Parent / Child Relationships
+
+If you want to establish a parent / child relationship with other objects then you may not want to use a computed property.
+
+```swift
+struct Person: Container, Codable, Equatable {
+
+    let name: String
+
+    var folderName: String {
+        "Person_" + name.alphanumericsOnly
+    }
+
+    var parent: Folder {
+        personsFolder()
+    }
+
+    static func == (lhs: Project, rhs: Project) -> Bool {
+        lhs.name == rhs.name
+    }
+}
+
+struct Project: Container, Codable, Equatable {
+
+    let name: String
+    let person: Person
+
+    var folderName: String {
+        "Project_" + name.alphanumericsOnly
+    }
+
+    var parent: Folder {
+        person.folder.createSubfolderIfNeeded(withName: "Projects")
+    }
+
+    static func == (lhs: Project, rhs: Project) -> Bool {
+        lhs.name == rhs.name
+    }
+}
+```
