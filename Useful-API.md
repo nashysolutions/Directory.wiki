@@ -27,8 +27,6 @@ func fetchAndWait()
 
 @StateObject var store: PhotosDirectory<Project>
 
-// All of the above, and the following.
-
 func readFirst() -> UIImage?
 func insert(_ data: Data) throws
 func insert(_ datas: [Data]) throws
