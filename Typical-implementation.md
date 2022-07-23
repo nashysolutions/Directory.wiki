@@ -62,6 +62,9 @@ The directory structure becomes.
 Here are two values that represent a parent child relationship between a Person > Project (a person has many projects).
 
 ```swift
+
+// MARK: Person
+
 private func personsFolder() -> Folder {
     let folder = try! loadRootFolder() // whatever you like
     return try! folder.createSubfolderIfNeeded(withName: "Persons")
@@ -92,6 +95,8 @@ extension Directory where Item == Person {
         try self.init(parent: personsFolder(), fileName: databaseFilename, isPreview: isPreview)
     }
 }
+
+// MARK: Person's Projects
 
 private extension Person {
     
