@@ -52,7 +52,7 @@ extension Directory where Item == Project {
 The directory structure becomes.
 
 ```swift
-// root: /ApplicationSupportDirectory/Data/
+// root: /whatever/you/like
 // root/Projects/Project_name1 <- unique foldername for each instance of project
 // root/Projects/Project_name2 <- unique foldername for each instance of project
 
