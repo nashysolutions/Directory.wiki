@@ -57,8 +57,6 @@ The directory structure becomes.
 // The foldername is provided by your implementation of the `Container` protocol.
 ```
 
-Each folder acts as a root directory for other items you may want to store against instances of `Project`, such as photos (see [photos](https://github.com/nashysolutions/Directory/wiki/Photos) page).
-
 ### Parent / Child Relationships
 
 If you want to establish a parent / child relationship with other objects then you may not want to use a computed property.
