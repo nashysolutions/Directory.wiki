@@ -14,9 +14,9 @@ Each of the following functions writes encoded data synchronously to disk.
 
 ```swift
 var isEmpty: Bool
-func insert(_ candidates: [Project])
-func append(_ candidates: [Project])
-func move(from source: IndexSet, to destination: Int)
+func insert(_ candidates: [Project]) throws
+func append(_ candidates: [Project]) throws
+func move(from source: IndexSet, to destination: Int) throws
 func delete(index: Int) throws
 ```
 
@@ -25,7 +25,7 @@ func delete(index: Int) throws
 Each of the following functions read data from disk, in a thread conscious manner.
 
 ```swift
-func fetch(_ operation: DispatchOperation, errorHandler: ErrorConsumer? = nil) // DecodingError
+func fetch() async
 ```
 
 ### Photos
