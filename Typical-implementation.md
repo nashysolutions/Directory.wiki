@@ -6,8 +6,10 @@ struct Project {
 }
 ```
 
-Your type will need to conform to a few protocols. 
-You will also need to specify the database filename by extending `Directory`.
+### Steps
+
+1. Conform to `Codable`, `Equatable` and `Container`.
+2. Specify the database filename by extending `Directory`.
 
 ```swift
 import Files
@@ -38,7 +40,6 @@ struct Project: Container, Codable, Equatable {
 
 extension Directory where Item == Project {
     
-    // Errors throws: WriteError
     convenience init() throws {
         try self.init(parent: projectsFolder(), fileName: databaseFilename)
     }
