@@ -40,10 +40,6 @@ struct Project: Container, Codable, Equatable {
 
 extension Directory where Item == Project {
     
-    convenience init() throws {
-        try self.init(parent: projectsFolder(), fileName: databaseFilename)
-    }
-
     // Passing `true` results in `in memory only`, meaning no write activity will take place.
     convenience init(isPreview: Bool = false) throws {
         try self.init(parent: projectsFolder(), fileName: databaseFilename, isPreview: isPreview)
