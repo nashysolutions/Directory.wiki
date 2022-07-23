@@ -1,4 +1,13 @@
-Let's assume you have a data type called 'Project'. Your type will need to conform to a few protocols. You will also need to specify the database filename by extending `Directory`.
+Let's assume you have a data type called 'Project'. 
+
+```swift
+struct Project {
+    let name: String
+}
+```
+
+Your type will need to conform to a few protocols. 
+You will also need to specify the database filename by extending `Directory`.
 
 ```swift
 import Files
