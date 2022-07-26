@@ -20,8 +20,8 @@ func insert(_ candidates: [Project]) throws
 func append(_ candidates: [Project]) throws
 func move(from source: IndexSet, to destination: Int) throws
 func delete(index: Int) throws
-func fetch() async
-func fetchAndWait()
+func load() async
+func loadAndWait()
 
 /// ===
 
