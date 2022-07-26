@@ -118,3 +118,5 @@ extension Project: PhotoStore {
     }
 }
 ```
+
+See [Demo App](https://github.com/nashysolutions/Projects) for example of async load image data from disk.
