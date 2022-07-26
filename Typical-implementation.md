@@ -44,7 +44,7 @@ extension Directory where Item == Person {
 }
 
 private func personsFolder() -> Folder {
-    let root = Person.root.folder
+    let root = Person.root.folder // Consider temp folder for SwiftUI previews.
     let folder = try! root.createSubfolderIfNeeded(withName: "Data")
     return try! folder.createSubfolderIfNeeded(withName: "Persons")
 }
